@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passage-Based Retrieval System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="icon">📚</span>
+                Passage-Based Retrieval System
+            </h1>
+            <p class="subtitle">Search through documents with intelligent passage matching</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Document Upload Section -->
+            <section class="card upload-section" id="uploadSection">
+                <h2 class="card-title">📄 Upload Document</h2>
+                <div class="form-group">
+                    <label for="documentText" class="label">Document Text</label>
+                    <textarea 
+                        id="documentText" 
+                        class="textarea" 
+                        placeholder="Paste your document text here or upload a file..."
+                        rows="8"
+                    ></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wordsPerPassage" class="label">Words per Passage</label>
+                        <input 
+                            type="number" 
+                            id="wordsPerPassage" 
+                            class="input" 
+                            value="50" 
+                            min="1"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="fileUpload" class="label">Or Upload File</label>
+                        <input 
+                            type="file" 
+                            id="fileUpload" 
+                            class="file-input" 
+                            accept=".txt,.md"
+                        >
+                    </div>
+                </div>
+                
+                <button id="uploadBtn" class="btn btn-primary">
+                    <span class="btn-icon">📤</span>
+                    Process Document
+                </button>
+                
+                <div id="uploadStatus" class="status-message"></div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="card search-section" id="searchSection" style="display: none;">
+                <h2 class="card-title">🔍 Search Passages</h2>
+                <div class="search-container">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="searchQuery" 
+                            class="search-input" 
+                            placeholder="Enter keywords to search (e.g., artificial intelligence)"
+                        >
+                        <button id="searchBtn" class="btn btn-search">
+                            <span class="btn-icon">🔎</span>
+                            Search
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="searchStatus" class="status-message"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2 class="card-title">📊 Search Results</h2>
+                    <div id="resultsSummary" class="results-summary"></div>
+                </div>
+                
+                <div id="resultsContainer" class="results-container">
+                    <!-- Results will be inserted here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
